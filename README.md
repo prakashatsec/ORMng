@@ -3,7 +3,46 @@
 ## College Canteen – Food Order Tracker
 
 ### Problem Statement
+~~~
+modals.py
 
+from django.db import models
+
+class Student(models.Model):
+    student_id = models.IntegerField(primary_key=True)
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+
+    def __str__(self):
+        return self.name
+
+
+class Course(models.Model):
+    course_id = models.IntegerField(primary_key=True)
+    course_name = models.CharField(max_length=100)
+    instructor = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.course_name
+
+
+class Registration(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    registration_date = models.DateField()
+
+    def __str__(self):
+        return f"{self.student} - {self.course}"
+
+admin.py
+
+from django.contrib import admin
+from .models import Student, Course, Registration
+
+admin.site.register(Student)
+admin.site.register(Course)
+admin.site.register(Registration)
+~~~
 Your college canteen wants to develop a Django application to manage food orders. Create a Django model to store order details and use Django ORM to perform database operations.
 
 ### Task 1: Create the Model
